@@ -1,0 +1,38 @@
+.cursor-fx { pointer-events: none; }
+
+/* Hide the normal cursor everywhere (only when the effect is active) */
+html.cursor-on, html.cursor-on * { cursor: none !important; }
+
+/* On links/buttons/inputs or while selecting text: show the normal cursor */
+html.cursor-on.native-cursor, html.cursor-on.native-cursor * { cursor: auto !important; }
+html.cursor-on.native-cursor :is(a, button, label, summary, select, [role='button'], .btn, .icon-btn) { cursor: pointer !important; }
+html.cursor-on.native-cursor :is(input, textarea) { cursor: text !important; }
+
+/* Grid that shows only near the mouse */
+.cursor-grid {
+  position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  opacity: 0; transition: opacity .3s;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(circle 190px at var(--mx, -999px) var(--my, -999px), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 190px at var(--mx, -999px) var(--my, -999px), #000 0%, transparent 100%);
+}
+
+/* Blurred circle cursor + trail */
+.cursor-trail {
+  position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent), var(--accent-2));
+  opacity: var(--o, 1);
+  filter: blur(6px);
+  will-change: transform;
+  transition: opacity .2s;
+}
+
+/* Hide the circle when the normal cursor is shown or the mouse leaves the page */
+html.native-cursor .cursor-trail,
+html.cursor-away .cursor-trail { opacity: 0; }
+
+@media (hover: none) { .cursor-fx { display: none; } }
