@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 const links = [['home', 'Home'], ['about', 'About'], ['skills', 'Skills'], ['projects', 'Projects'],
-  ['education', 'Education'], ['coding-profiles', 'Coding Profiles'], ['contact', 'Contact']]
+  ['education', 'Education'], ['certificates', 'Certificates'], ['coding-profiles', 'Coding Profiles'], ['contact', 'Contact']]
 
 export default function Navbar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false)

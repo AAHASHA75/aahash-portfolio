@@ -5,7 +5,7 @@ const logos = import.meta.glob('../assets/platform-logos/*.svg', { eager: true, 
 
 export default function CodingProfiles() {
   return (
-    <section id="coding-profiles" className="section">
+    <section id="coding-profiles" className="section alt">
       <div className="container">
         <h2 className="reveal">Coding profiles</h2>
         <div className="profile-grid">

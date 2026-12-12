@@ -58,3 +58,11 @@ export const profiles = [
   { name: 'CodeChef', file: 'codechef', desc: 'Competitive programming practice.', url: 'https://www.codechef.com/users/aahash_k' },
   { name: 'GeeksforGeeks', file: 'geeksforgeeks', desc: 'Algorithms and computer science practice.', url: 'https://www.geeksforgeeks.org/profile/aahashkioh3p?tab=activity' },
 ]
+
+// Add a new certificate: put the image in src/assets/certificates/ and add one line here.
+// "file" = image file name WITHOUT .png
+export const certificates = [
+  { title: 'SQL for Beginners: Learn SQL using MySQL and Database Design', issuer: 'Scaler Topics', date: '25 January 2026', file: 'sql-mysql' },
+  { title: 'Java DSA Course - Master the Fundamentals and Beyond', issuer: 'Scaler Topics', date: '10 December 2025', file: 'java-dsa' },
+  { title: 'Object Oriented Programming in Java', issuer: 'Scaler Topics', date: '12 December 2025', file: 'java-oop' },
+]

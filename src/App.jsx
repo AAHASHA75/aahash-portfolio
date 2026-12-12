@@ -10,6 +10,7 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import useReveal from './hooks/useReveal.js'
 import CursorTrail from './components/CursorTrail.jsx'
+import Certificates from './components/Certificates.jsx'
 
 export default function App() {
   // Theme is saved in localStorage so it survives page reloads.
@@ -27,7 +28,7 @@ export default function App() {
       <CursorTrail />
       <Navbar theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
       <main>
-        <Hero /><About /><Skills /><Projects /><Education /><CodingProfiles /><Contact />
+        <Hero /><About /><Skills /><Projects /><Education /><Certificates /><CodingProfiles /><Contact />
       </main>
       <Footer />
     </>

@@ -17,16 +17,29 @@ export default function Contact() {
     return err
   }
 
-  // There is no backend, so this opens the visitor's email app with the message filled in.
-  const submit = (e) => {
-    e.preventDefault()
-    const err = validate()
-    setErrors(err)
-    if (Object.keys(err).length) { setStatus('error'); return }
-    const body = `${form.message}\n\nFrom: ${form.name} (${form.email})`
-    window.location.href = `mailto:${person.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`
-    setStatus('ok')
+const submit = async (e) => {
+  e.preventDefault()
+  const err = validate()
+  setErrors(err)
+  if (Object.keys(err).length) { setStatus('error'); return }
+
+  setStatus('sending')
+  try {
+    const res = await fetch('https://formspree.io/f/mgayadky', {   // <-- paste your link here
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(form),
+    })
+    if (res.ok) {
+      setStatus('ok')
+      setForm({ name: '', email: '', subject: '', message: '' })   // clear the form
+    } else {
+      setStatus('failed')
+    }
+  } catch {
+    setStatus('failed')
   }
+}
 
   const field = (name, label, type = 'text') => (
     <div className="field">
@@ -55,14 +68,18 @@ export default function Contact() {
               <label htmlFor="message">Message</label>
               {errors.message && <small className="err">{errors.message}</small>}
             </div>
-            <button className="btn primary" type="submit">Open in email app</button>
-            <p role="status" className={`status ${status}`}>
-              {status === 'ok' && 'Your email app should open with the message ready. Nothing is sent until you send it there.'}
-              {status === 'error' && 'Fix the highlighted fields and try again.'}
-            </p>
+            <button className="btn primary" type="submit" disabled={status === 'sending'}>
+  {status === 'sending' ? 'Sending...' : 'Send message'}
+</button>
+<p role="status" className={`status ${status}`}>
+  {status === 'ok' && 'Thank you! Your message has been sent.'}
+  {status === 'error' && 'Fix the highlighted fields and try again.'}
+  {status === 'failed' && 'Something went wrong. Please email me directly.'}
+</p>
           </form>
         </div>
       </div>
     </section>
   )
 }
+
